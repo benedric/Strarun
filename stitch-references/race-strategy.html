@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRARUN — Race Strategy Simulator (Desktop)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#C7F464',
+                        'on-primary': '#101310',
+                        'primary-container': '#263500',
+                        'on-primary-container': '#C7F464',
+                        'electric-lime': '#C7F464',
+                        'deep-charcoal': '#101310',
+                        'background': '#101310',
+                        'on-background': '#F5F7F2',
+                        'surface': '#1A1F1A',
+                        'on-surface': '#F5F7F2',
+                        'surface-secondary': '#222922',
+                        'on-surface-secondary': '#F5F7F2',
+                        'text-primary': '#F5F7F2',
+                        'text-secondary': '#A0A89D',
+                        'border': '#303830',
+                        'outline': '#303830',
+                        'outline-variant': '#222922',
+                        'success': '#65D69A',
+                        'on-success': '#002111',
+                        'success-container': '#003921',
+                        'on-success-container': '#88F9BA',
+                        'warning': '#F5C451',
+                        'on-warning': '#251A00',
+                        'warning-container': '#3F2E00',
+                        'on-warning-container': '#FFDF9D',
+                        'danger': '#F07878',
+                        'on-danger': '#410007',
+                        'danger-container': '#630D16',
+                        'on-danger-container': '#FFDAD8',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '40px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Inter"', 'sans-serif'],
+                        'headline': ['"Inter"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                        'caption': ['"Inter"', 'sans-serif'],
+                        'mono': ['"Space Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+                        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+                        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+                        'mono-metric': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '220ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+
+<body class="bg-background text-text-primary font-body antialiased min-h-[1024px]"
+    data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="min-h-[1024px] flex bg-background text-text-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Fixed Left Sidebar (identical shell to Dashboard) -->
+        <aside
+            class="w-64 shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between p-gutter-lg sticky top-0 self-start"
+            data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <div class="flex flex-col gap-gutter-xl">
+                <!-- Brand Logo -->
+                <a href="#dashboard"
+                    class="flex items-center gap-gutter-sm px-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+                    <span class="w-8 h-8 rounded-md bg-primary flex items-center justify-center shrink-0">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 17L10.5 7H14.5L11.5 12.5H17.5L12 19H8.5L11.5 14H6.5L5 17Z" fill="#101310">
+                            </path>
+                        </svg>
+                    </span>
+                    <div class="flex flex-col">
+                        <span data-design-text-token="title-md"
+                            class="font-headline text-title-md tracking-tight text-text-primary leading-none">STRARUN</span>
+                        <span data-design-text-token="caption"
+                            class="font-caption text-caption text-text-secondary mt-0.5">Strategy of Running</span>
+                    </div>
+                </a>
+
+                <!-- Primary Navigation -->
+                <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+                    <a href="#dashboard"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Dashboard</span>
+                    </a>
+
+                    <a href="#pace-predictor"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="gauge" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Pace Predictor</span>
+                    </a>
+
+                    <a href="#race-strategy" aria-current="page"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary/15 text-primary border border-primary/30 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="route" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Race Strategy</span>
+                    </a>
+
+                    <a href="#training-zones"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="heart-pulse" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Training Zones</span>
+                    </a>
+
+                    <a href="#training-planner"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Training Planner</span>
+                    </a>
+
+                    <a href="#running-guide"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Running Guide</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Sidebar Footer: Settings & User Profile -->
+            <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-border">
+                <a href="#settings"
+                    class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span data-design-text-token="label-lg">Settings</span>
+                </a>
+
+                <div
+                    class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md bg-surface-secondary border border-border">
+                    <div
+                        class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">
+                        <span data-design-text-token="label-md">AR</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p data-design-text-token="label-lg"
+                            class="font-label text-label-lg text-text-primary truncate">Alex Rivera</p>
+                        <p data-design-text-token="caption"
+                            class="font-caption text-caption text-text-secondary truncate">Half Marathon Prep</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 min-w-0 flex flex-col">
+
+            <!-- Top Header -->
+            <header
+                class="h-16 px-gutter-xl border-b border-border bg-background flex items-center justify-between sticky top-0 z-20">
+                <div class="flex items-center gap-gutter-md">
+                    <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary">Race
+                        Strategy Simulator</h1>
+                </div>
+
+                <div class="flex items-center gap-gutter-md">
+                    <button data-component-id="button-with-icon" data-component-type="button"
+                        data-component-variant="with-icon" type="button"
+                        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+                        <span data-design-text-token="label-lg">Plan workout</span>
+                    </button>
+
+                    <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-border">
+                        <div
+                            class="w-8 h-8 rounded-full bg-surface-secondary border border-border text-text-primary flex items-center justify-center font-label text-label-md">
+                            <span data-design-text-token="label-md">AR</span>
+                        </div>
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Alex
+                            Rivera</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Body -->
+            <main class="flex-1 px-gutter-xl py-gutter-xl max-w-[1160px] w-full mx-auto flex flex-col gap-gutter-xl">
+
+                <!-- Intro & Strategy Toggle -->
+                <section class="flex flex-wrap items-end justify-between gap-gutter-lg">
+                    <div class="flex flex-col gap-gutter-xs">
+                        <h2 data-design-text-token="headline-lg"
+                            class="font-headline text-headline-lg text-text-primary tracking-tight">
+                            Simulate Your Race Splits
+                        </h2>
+                        <p data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary">
+                            Compare Even Split and Negative Split pacing strategies for your target finish time.
+                        </p>
+                    </div>
+
+                    <!-- COMPONENT: tabs-horizontal -->
+                    <div data-component-id="tabs-horizontal" data-component-type="tabs"
+                        data-component-variant="horizontal">
+                        <div role="tablist" aria-label="Pacing strategy"
+                            class="inline-flex items-center gap-gutter-xs p-gutter-xs bg-surface border border-border rounded-md">
+                            <button role="tab" aria-selected="false" type="button"
+                                class="px-gutter-md py-gutter-xs rounded-sm text-text-secondary hover:text-text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                                <span data-design-text-token="label-lg">Even Split</span>
+                            </button>
+                            <button role="tab" aria-selected="true" type="button"
+                                class="px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                                <span data-design-text-token="label-lg">Negative Split</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Race Parameters Bar -->
+                <section aria-labelledby="race-params-heading">
+                    <div
+                        class="bg-surface border border-border rounded-lg p-gutter-lg grid grid-cols-12 gap-gutter-lg items-end">
+                        <div class="col-span-5 flex flex-col gap-gutter-xs">
+                            <label for="race-distance" data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Race Distance</label>
+                            <div class="flex items-center gap-gutter-xs">
+                                <button type="button"
+                                    class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-secondary border border-border text-text-secondary hover:text-text-primary font-label text-label-md">5K</button>
+                                <button type="button"
+                                    class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-secondary border border-border text-text-secondary hover:text-text-primary font-label text-label-md">10K</button>
+                                <button type="button"
+                                    class="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md">Half
+                                    Marathon (21.1 KM)</button>
+                                <button type="button"
+                                    class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-secondary border border-border text-text-secondary hover:text-text-primary font-label text-label-md">Marathon</button>
+                            </div>
+                        </div>
+
+                        <div class="col-span-3 flex flex-col gap-gutter-xs">
+                            <label for="target-time" data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Target Finish Time</label>
+                            <input id="target-time" type="text" value="01:58:00"
+                                class="w-full px-gutter-md py-gutter-xs rounded-md bg-surface-secondary border border-border text-text-primary font-headline text-title-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                        </div>
+
+                        <div class="col-span-2 flex flex-col gap-gutter-xs">
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Split Progression</span>
+                            <div
+                                class="px-gutter-md py-gutter-xs rounded-md bg-surface-secondary border border-border text-primary font-label text-label-lg tabular-nums">
+                                -2.5% 2nd Half
+                            </div>
+                        </div>
+
+                        <div class="col-span-2 flex justify-end">
+                            <button data-component-id="button-primary" data-component-type="button"
+                                data-component-variant="primary" type="button"
+                                class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                                <i data-lucide="play" aria-hidden="true" class="w-4 h-4"></i>
+                                <span data-design-text-token="label-lg">Simulate</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Strategy Comparison Cards -->
+                <section aria-label="Strategy comparison" class="grid grid-cols-2 gap-gutter-lg items-stretch">
+                    <!-- Even Split Card -->
+                    <article
+                        class="h-full bg-surface border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                        <header class="flex items-center justify-between">
+                            <div class="flex flex-col gap-gutter-xs">
+                                <h3 data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-text-primary">Even Split Strategy</h3>
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Constant target pace from
+                                    start to finish</span>
+                            </div>
+                            <span
+                                class="px-gutter-sm py-gutter-xs rounded-full bg-surface-secondary border border-border text-text-secondary font-label text-label-md">Baseline</span>
+                        </header>
+
+                        <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-border">
+                            <div class="flex flex-col gap-gutter-xs">
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">First 10.55 km</span>
+                                <span data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-text-primary tabular-nums">59:00</span>
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary tabular-nums">5:36 /km</span>
+                            </div>
+                            <div class="flex flex-col gap-gutter-xs border-l border-border pl-gutter-md">
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Second 10.55 km</span>
+                                <span data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-text-primary tabular-nums">59:00</span>
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary tabular-nums">5:36 /km</span>
+                            </div>
+                            <div class="flex flex-col gap-gutter-xs border-l border-border pl-gutter-md">
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Effort Profile</span>
+                                <span data-design-text-token="label-lg"
+                                    class="font-label text-label-lg text-text-primary">Steady</span>
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">0s differential</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Negative Split Card (Active / Recommended) -->
+                    <article
+                        class="h-full bg-surface border border-primary/50 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                        <header class="flex items-center justify-between">
+                            <div class="flex flex-col gap-gutter-xs">
+                                <h3 data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-text-primary">Negative Split Strategy</h3>
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Controlled opening half,
+                                    faster closing kick</span>
+                            </div>
+                            <span
+                                class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Recommended</span>
+                        </header>
+
+                        <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-border">
+                            <div class="flex flex-col gap-gutter-xs">
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">First 10.55 km</span>
+                                <span data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-text-primary tabular-nums">59:45</span>
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary tabular-nums">5:40 /km</span>
+                            </div>
+                            <div class="flex flex-col gap-gutter-xs border-l border-border pl-gutter-md">
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Second 10.55 km</span>
+                                <span data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-primary tabular-nums">58:15</span>
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-primary tabular-nums">5:31 /km</span>
+                            </div>
+                            <div class="flex flex-col gap-gutter-xs border-l border-border pl-gutter-md">
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Effort Profile</span>
+                                <span data-design-text-token="label-lg"
+                                    class="font-label text-label-lg text-success">Progressive</span>
+                                <span data-design-text-token="caption"
+                                    class="font-caption text-caption text-success tabular-nums">-90s 2nd half</span>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Pace Progression Chart + Segment Splits Table -->
+                <section class="grid grid-cols-12 gap-gutter-lg items-stretch">
+
+                    <!-- Pace Progression Chart -->
+                    <article
+                        class="col-span-5 bg-surface border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                        <header class="flex items-center justify-between">
+                            <div>
+                                <h3 data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-text-primary">Pace Progression</h3>
+                                <p data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Target pace per 5 km segment
+                                    (faster is higher)</p>
+                            </div>
+                            <div class="flex items-center gap-gutter-sm">
+                                <span class="inline-flex items-center gap-1 text-caption text-text-secondary">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-text-secondary inline-block"></span> Even
+                                </span>
+                                <span class="inline-flex items-center gap-1 text-caption text-primary">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span> Negative
+                                </span>
+                            </div>
+                        </header>
+
+                        <!-- Clean SVG Telemetry Chart -->
+                        <div class="w-full pt-gutter-sm">
+                            <svg viewBox="0 0 420 210" class="w-full h-auto" role="img"
+                                aria-label="Pace progression chart comparing Even Split and Negative Split">
+                                <!-- Horizontal Gridlines -->
+                                <line x1="40" y1="30" x2="400" y2="30" stroke="#303830" stroke-dasharray="3 3"></line>
+                                <line x1="40" y1="80" x2="400" y2="80" stroke="#303830" stroke-dasharray="3 3"></line>
+                                <line x1="40" y1="130" x2="400" y2="130" stroke="#303830" stroke-dasharray="3 3"></line>
+                                <line x1="40" y1="175" x2="400" y2="175" stroke="#303830"></line>
+
+                                <!-- Y-Axis Labels -->
+                                <text x="6" y="34" fill="#A0A89D" font-size="11" font-family="Inter">5:25</text>
+                                <text x="6" y="84" fill="#A0A89D" font-size="11" font-family="Inter">5:33</text>
+                                <text x="6" y="134" fill="#A0A89D" font-size="11" font-family="Inter">5:42</text>
+
+                                <!-- Even Split Baseline (5:36 /km) -->
+                                <line x1="65" y1="98" x2="375" y2="98" stroke="#A0A89D" stroke-width="2"
+                                    stroke-dasharray="5 4"></line>
+
+                                <!-- Negative Split Bars -->
+                                <rect x="65" y="130" width="36" height="45" rx="4" fill="#222922" stroke="#303830">
+                                </rect>
+                                <rect x="135" y="118" width="36" height="57" rx="4" fill="#222922" stroke="#303830">
+                                </rect>
+                                <rect x="205" y="96" width="36" height="79" rx="4" fill="#C7F464" opacity="0.65"></rect>
+                                <rect x="275" y="70" width="36" height="105" rx="4" fill="#C7F464" opacity="0.85">
+                                </rect>
+                                <rect x="345" y="42" width="36" height="133" rx="4" fill="#C7F464"></rect>
+
+                                <!-- X-Axis Labels -->
+                                <text x="83" y="196" text-anchor="middle" fill="#A0A89D" font-size="11"
+                                    font-family="Inter">0–5k</text>
+                                <text x="153" y="196" text-anchor="middle" fill="#A0A89D" font-size="11"
+                                    font-family="Inter">5–10k</text>
+                                <text x="223" y="196" text-anchor="middle" fill="#A0A89D" font-size="11"
+                                    font-family="Inter">10–15k</text>
+                                <text x="293" y="196" text-anchor="middle" fill="#A0A89D" font-size="11"
+                                    font-family="Inter">15–20k</text>
+                                <text x="363" y="196" text-anchor="middle" fill="#C7F464" font-size="11"
+                                    font-weight="600" font-family="Inter">Finish</text>
+                            </svg>
+                        </div>
+
+                        <footer class="pt-gutter-sm border-t border-border flex items-center justify-between">
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Saves energy through KM 10,
+                                accelerates safely from KM 15.</span>
+                        </footer>
+                    </article>
+
+                    <!-- Segment Splits Table -->
+                    <article
+                        class="col-span-7 bg-surface border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                        <header class="flex items-center justify-between">
+                            <div>
+                                <h3 data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-text-primary">Negative Split Breakdown</h3>
+                                <p data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Half Marathon (21.1 KM) ·
+                                    Target 01:58:00</p>
+                            </div>
+                            <span
+                                class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">On
+                                Target</span>
+                        </header>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-border text-text-secondary font-caption text-caption">
+                                        <th class="py-gutter-sm pr-gutter-md font-medium">Segment</th>
+                                        <th class="py-gutter-sm px-gutter-md font-medium">Target Pace</th>
+                                        <th class="py-gutter-sm px-gutter-md font-medium">Split Time</th>
+                                        <th class="py-gutter-sm px-gutter-md font-medium">Elapsed</th>
+                                        <th class="py-gutter-sm pl-gutter-md font-medium text-right">Effort Zone</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-border font-body text-body-md tabular-nums">
+                                    <tr>
+                                        <td class="py-gutter-sm pr-gutter-md text-text-primary font-medium">KM 1 – 5
+                                        </td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-primary">5:42 /km</td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-secondary">28:30</td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-secondary">00:28:30</td>
+                                        <td class="py-gutter-sm pl-gutter-md text-right">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-full bg-surface-secondary border border-border text-text-secondary font-label text-label-md">Zone
+                                                3</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-gutter-sm pr-gutter-md text-text-primary font-medium">KM 6 – 10
+                                        </td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-primary">5:39 /km</td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-secondary">28:15</td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-secondary">00:56:45</td>
+                                        <td class="py-gutter-sm pl-gutter-md text-right">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-full bg-surface-secondary border border-border text-text-secondary font-label text-label-md">Zone
+                                                3</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-gutter-sm pr-gutter-md text-text-primary font-medium">KM 11 – 15
+                                        </td>
+                                        <td class="py-gutter-sm px-gutter-md text-primary font-semibold">5:35 /km</td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-secondary">27:55</td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-secondary">01:24:40</td>
+                                        <td class="py-gutter-sm pl-gutter-md text-right">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Zone
+                                                4</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-gutter-sm pr-gutter-md text-text-primary font-medium">KM 16 – 20
+                                        </td>
+                                        <td class="py-gutter-sm px-gutter-md text-primary font-semibold">5:30 /km</td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-secondary">27:30</td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-secondary">01:52:10</td>
+                                        <td class="py-gutter-sm pl-gutter-md text-right">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Zone
+                                                4</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-gutter-sm pr-gutter-md text-text-primary font-medium">KM 20 – 21.1
+                                        </td>
+                                        <td class="py-gutter-sm px-gutter-md text-primary font-semibold">5:18 /km</td>
+                                        <td class="py-gutter-sm px-gutter-md text-text-secondary">05:50</td>
+                                        <td class="py-gutter-sm px-gutter-md text-primary font-semibold">01:58:00</td>
+                                        <td class="py-gutter-sm pl-gutter-md text-right">
+                                            <span
+                                                class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Kick</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

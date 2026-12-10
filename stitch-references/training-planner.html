@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRARUN — Training Planner (Desktop)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#C7F464',
+                        'on-primary': '#101310',
+                        'primary-container': '#263500',
+                        'on-primary-container': '#C7F464',
+                        'electric-lime': '#C7F464',
+                        'deep-charcoal': '#101310',
+                        'background': '#101310',
+                        'on-background': '#F5F7F2',
+                        'surface': '#1A1F1A',
+                        'on-surface': '#F5F7F2',
+                        'surface-secondary': '#222922',
+                        'on-surface-secondary': '#F5F7F2',
+                        'text-primary': '#F5F7F2',
+                        'text-secondary': '#A0A89D',
+                        'border': '#303830',
+                        'outline': '#303830',
+                        'outline-variant': '#222922',
+                        'success': '#65D69A',
+                        'on-success': '#002111',
+                        'success-container': '#003921',
+                        'on-success-container': '#88F9BA',
+                        'warning': '#F5C451',
+                        'on-warning': '#251A00',
+                        'warning-container': '#3F2E00',
+                        'on-warning-container': '#FFDF9D',
+                        'danger': '#F07878',
+                        'on-danger': '#410007',
+                        'danger-container': '#630D16',
+                        'on-danger-container': '#FFDAD8',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '40px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Inter"', 'sans-serif'],
+                        'headline': ['"Inter"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                        'caption': ['"Inter"', 'sans-serif'],
+                        'mono': ['"Space Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+                        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+                        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+                        'mono-metric': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '220ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+
+<body class="bg-background text-text-primary font-body antialiased min-h-[1024px]"
+    data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="min-h-[1024px] flex bg-background text-text-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Fixed Left Sidebar -->
+        <aside
+            class="w-64 shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between p-gutter-lg sticky top-0 self-start"
+            data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <div class="flex flex-col gap-gutter-xl">
+                <a href="#dashboard"
+                    class="flex items-center gap-gutter-sm px-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+                    <span class="w-8 h-8 rounded-md bg-primary flex items-center justify-center shrink-0">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 17L10.5 7H14.5L11.5 12.5H17.5L12 19H8.5L11.5 14H6.5L5 17Z" fill="#101310">
+                            </path>
+                        </svg>
+                    </span>
+                    <div class="flex flex-col">
+                        <span data-design-text-token="title-md"
+                            class="font-headline text-title-md tracking-tight text-text-primary leading-none">STRARUN</span>
+                        <span data-design-text-token="caption"
+                            class="font-caption text-caption text-text-secondary mt-0.5">Strategy of Running</span>
+                    </div>
+                </a>
+
+                <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+                    <a href="#dashboard"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Dashboard</span>
+                    </a>
+
+                    <a href="#pace-predictor"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="gauge" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Pace Predictor</span>
+                    </a>
+
+                    <a href="#race-strategy"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="route" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Race Strategy</span>
+                    </a>
+
+                    <a href="#training-zones"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="heart-pulse" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Training Zones</span>
+                    </a>
+
+                    <a href="#training-planner" aria-current="page"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary/15 text-primary border border-primary/30 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Training Planner</span>
+                    </a>
+
+                    <a href="#running-guide"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Running Guide</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-border">
+                <a href="#settings"
+                    class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span data-design-text-token="label-lg">Settings</span>
+                </a>
+
+                <div
+                    class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md bg-surface-secondary border border-border">
+                    <div
+                        class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">
+                        <span data-design-text-token="label-md">AR</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p data-design-text-token="label-lg"
+                            class="font-label text-label-lg text-text-primary truncate">Alex Rivera</p>
+                        <p data-design-text-token="caption"
+                            class="font-caption text-caption text-text-secondary truncate">Half Marathon Prep</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 min-w-0 flex flex-col">
+
+            <!-- Top Header -->
+            <header
+                class="h-16 px-gutter-xl border-b border-border bg-background flex items-center justify-between sticky top-0 z-20">
+                <div class="flex items-center gap-gutter-md">
+                    <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary">Training
+                        Planner</h1>
+                </div>
+
+                <div class="flex items-center gap-gutter-md">
+                    <button data-component-id="button-with-icon" data-component-type="button"
+                        data-component-variant="with-icon" type="button"
+                        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                        <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+                        <span data-design-text-token="label-lg">Plan workout</span>
+                    </button>
+
+                    <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-border">
+                        <div
+                            class="w-8 h-8 rounded-full bg-surface-secondary border border-border text-text-primary flex items-center justify-center font-label text-label-md">
+                            <span data-design-text-token="label-md">AR</span>
+                        </div>
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Alex
+                            Rivera</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Body -->
+            <main class="flex-1 px-gutter-xl py-gutter-xl max-w-[1160px] w-full mx-auto flex flex-col gap-gutter-xl">
+
+                <!-- Intro & Week Switcher -->
+                <section class="flex flex-wrap items-end justify-between gap-gutter-lg">
+                    <div class="flex flex-col gap-gutter-xs">
+                        <h2 data-design-text-token="headline-lg"
+                            class="font-headline text-headline-lg text-text-primary tracking-tight">
+                            Weekly Training Schedule
+                        </h2>
+                        <p data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary">
+                            Week 6 of 12 · Half Marathon Build Phase (Dec 9 – Dec 15)
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-sm">
+                        <button type="button" aria-label="Previous week"
+                            class="w-9 h-9 rounded-md bg-surface border border-border flex items-center justify-center text-text-secondary hover:text-text-primary">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <span data-design-text-token="label-lg"
+                            class="px-gutter-md py-gutter-xs rounded-md bg-surface border border-border font-label text-label-lg text-text-primary">Week
+                            6</span>
+                        <button type="button" aria-label="Next week"
+                            class="w-9 h-9 rounded-md bg-surface border border-border flex items-center justify-center text-text-secondary hover:text-text-primary">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Weekly Summary Bar -->
+                <section
+                    class="bg-surface border border-border rounded-lg p-gutter-lg grid grid-cols-4 gap-gutter-lg items-center tabular-nums">
+                    <div class="flex flex-col gap-gutter-xs">
+                        <span data-design-text-token="caption"
+                            class="font-caption text-caption text-text-secondary">Planned Volume</span>
+                        <span data-design-text-token="headline-md"
+                            class="font-headline text-headline-md text-text-primary">45.0 km</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs border-l border-border pl-gutter-lg">
+                        <span data-design-text-token="caption"
+                            class="font-caption text-caption text-text-secondary">Completed So Far</span>
+                        <span data-design-text-token="headline-md"
+                            class="font-headline text-headline-md text-primary">34.2 km</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs border-l border-border pl-gutter-lg">
+                        <span data-design-text-token="caption"
+                            class="font-caption text-caption text-text-secondary">Sessions</span>
+                        <span data-design-text-token="headline-md"
+                            class="font-headline text-headline-md text-text-primary">3 / 4 Done</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs border-l border-border pl-gutter-lg">
+                        <div class="flex items-center justify-between">
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Goal Progress</span>
+                            <span data-design-text-token="label-md"
+                                class="font-label text-label-md text-primary">76%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-surface-secondary overflow-hidden" role="progressbar"
+                            aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="Weekly goal progress">
+                            <div class="h-full bg-primary rounded-full" style="width: 76%"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7-Day Workout List -->
+                <section aria-label="Weekly workout schedule"
+                    class="bg-surface border border-border rounded-lg divide-y divide-border tabular-nums">
+                    <!-- Mon -->
+                    <div class="p-gutter-lg grid grid-cols-12 gap-gutter-md items-center">
+                        <div class="col-span-2">
+                            <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Mon,
+                                Dec 9</p>
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Easy Run</span>
+                        </div>
+                        <div class="col-span-5">
+                            <p data-design-text-token="title-md" class="font-title text-title-md text-text-primary">
+                                Aerobic Base Run</p>
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Zone 2 conversational
+                                effort</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-text-primary">8.2 km</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-text-secondary">6:12 /km</span>
+                        </div>
+                        <div class="col-span-1 text-right">
+                            <span
+                                class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Done</span>
+                        </div>
+                    </div>
+
+                    <!-- Tue -->
+                    <div class="p-gutter-lg grid grid-cols-12 gap-gutter-md items-center">
+                        <div class="col-span-2">
+                            <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Tue,
+                                Dec 10</p>
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Rest / Mobility</span>
+                        </div>
+                        <div class="col-span-5">
+                            <p data-design-text-token="title-md" class="font-title text-title-md text-text-secondary">
+                                Active Recovery &amp; Core</p>
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">20 min hip &amp; ankle
+                                mobility</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-text-secondary">—</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-text-secondary">—</span>
+                        </div>
+                        <div class="col-span-1 text-right">
+                            <span
+                                class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Done</span>
+                        </div>
+                    </div>
+
+                    <!-- Wed -->
+                    <div class="p-gutter-lg grid grid-cols-12 gap-gutter-md items-center">
+                        <div class="col-span-2">
+                            <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Wed,
+                                Dec 11</p>
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Intervals</span>
+                        </div>
+                        <div class="col-span-5">
+                            <p data-design-text-token="title-md" class="font-title text-title-md text-text-primary">
+                                6x800m VO2 Repeats</p>
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Zone 5 · 90s jog recovery</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-text-primary">10.0 km</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-text-secondary">4:52 /km</span>
+                        </div>
+                        <div class="col-span-1 text-right">
+                            <span
+                                class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Done</span>
+                        </div>
+                    </div>
+
+                    <!-- Thu (Upcoming Highlighted) -->
+                    <div class="p-gutter-lg grid grid-cols-12 gap-gutter-md items-center bg-surface-secondary">
+                        <div class="col-span-2">
+                            <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Thu, Dec
+                                12</p>
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Tempo</span>
+                        </div>
+                        <div class="col-span-5">
+                            <p data-design-text-token="title-md" class="font-title text-title-md text-text-primary">
+                                Threshold Tempo Run</p>
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">2 km warm-up · 4 km tempo · 2 km
+                                cool-down</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-text-primary">8.0 km</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">5:15
+                                /km</span>
+                        </div>
+                        <div class="col-span-1 text-right">
+                            <span
+                                class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Next</span>
+                        </div>
+                    </div>
+
+                    <!-- Sun -->
+                    <div class="p-gutter-lg grid grid-cols-12 gap-gutter-md items-center">
+                        <div class="col-span-2">
+                            <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Sun,
+                                Dec 15</p>
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Long Run</span>
+                        </div>
+                        <div class="col-span-5">
+                            <p data-design-text-token="title-md" class="font-title text-title-md text-text-primary">
+                                Progressive Long Run</p>
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Final 4 km at Half Marathon goal
+                                pace</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-text-primary">18.8 km</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span data-design-text-token="label-lg"
+                                class="font-label text-label-lg text-text-secondary">5:55 /km</span>
+                        </div>
+                        <div class="col-span-1 text-right">
+                            <span
+                                class="px-gutter-sm py-0.5 rounded-full bg-surface-secondary border border-border text-text-secondary font-label text-label-md">Planned</span>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRARUN — Settings (Desktop)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#C7F464',
+                        'on-primary': '#101310',
+                        'primary-container': '#263500',
+                        'on-primary-container': '#C7F464',
+                        'electric-lime': '#C7F464',
+                        'deep-charcoal': '#101310',
+                        'background': '#101310',
+                        'on-background': '#F5F7F2',
+                        'surface': '#1A1F1A',
+                        'on-surface': '#F5F7F2',
+                        'surface-secondary': '#222922',
+                        'on-surface-secondary': '#F5F7F2',
+                        'text-primary': '#F5F7F2',
+                        'text-secondary': '#A0A89D',
+                        'border': '#303830',
+                        'outline': '#303830',
+                        'outline-variant': '#222922',
+                        'success': '#65D69A',
+                        'on-success': '#002111',
+                        'success-container': '#003921',
+                        'on-success-container': '#88F9BA',
+                        'warning': '#F5C451',
+                        'on-warning': '#251A00',
+                        'warning-container': '#3F2E00',
+                        'on-warning-container': '#FFDF9D',
+                        'danger': '#F07878',
+                        'on-danger': '#410007',
+                        'danger-container': '#630D16',
+                        'on-danger-container': '#FFDAD8',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '40px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Inter"', 'sans-serif'],
+                        'headline': ['"Inter"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                        'caption': ['"Inter"', 'sans-serif'],
+                        'mono': ['"Space Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+                        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+                        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+                        'mono-metric': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '220ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+
+<body class="bg-background text-text-primary font-body antialiased min-h-[1024px]"
+    data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="min-h-[1024px] flex bg-background text-text-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Fixed Left Sidebar -->
+        <aside
+            class="w-64 shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between p-gutter-lg sticky top-0 self-start"
+            data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <div class="flex flex-col gap-gutter-xl">
+                <a href="#dashboard"
+                    class="flex items-center gap-gutter-sm px-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+                    <span class="w-8 h-8 rounded-md bg-primary flex items-center justify-center shrink-0">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 17L10.5 7H14.5L11.5 12.5H17.5L12 19H8.5L11.5 14H6.5L5 17Z" fill="#101310">
+                            </path>
+                        </svg>
+                    </span>
+                    <div class="flex flex-col">
+                        <span data-design-text-token="title-md"
+                            class="font-headline text-title-md tracking-tight text-text-primary leading-none">STRARUN</span>
+                        <span data-design-text-token="caption"
+                            class="font-caption text-caption text-text-secondary mt-0.5">Strategy of Running</span>
+                    </div>
+                </a>
+
+                <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+                    <a href="#dashboard"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Dashboard</span>
+                    </a>
+
+                    <a href="#pace-predictor"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="gauge" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Pace Predictor</span>
+                    </a>
+
+                    <a href="#race-strategy"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="route" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Race Strategy</span>
+                    </a>
+
+                    <a href="#training-zones"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="heart-pulse" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Training Zones</span>
+                    </a>
+
+                    <a href="#training-planner"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Training Planner</span>
+                    </a>
+
+                    <a href="#running-guide"
+                        class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                        <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+                        <span data-design-text-token="label-lg">Running Guide</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-border">
+                <a href="#settings" aria-current="page"
+                    class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary/15 text-primary border border-primary/30 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span data-design-text-token="label-lg">Settings</span>
+                </a>
+
+                <div
+                    class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md bg-surface-secondary border border-border">
+                    <div
+                        class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">
+                        <span data-design-text-token="label-md">AR</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p data-design-text-token="label-lg"
+                            class="font-label text-label-lg text-text-primary truncate">Alex Rivera</p>
+                        <p data-design-text-token="caption"
+                            class="font-caption text-caption text-text-secondary truncate">Half Marathon Prep</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 min-w-0 flex flex-col">
+
+            <!-- Top Header -->
+            <header
+                class="h-16 px-gutter-xl border-b border-border bg-background flex items-center justify-between sticky top-0 z-20">
+                <div class="flex items-center gap-gutter-md">
+                    <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary">Settings
+                    </h1>
+                </div>
+
+                <div class="flex items-center gap-gutter-md">
+                    <button data-component-id="button-with-icon" data-component-type="button"
+                        data-component-variant="with-icon" type="button"
+                        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                        <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+                        <span data-design-text-token="label-lg">Plan workout</span>
+                    </button>
+
+                    <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-border">
+                        <div
+                            class="w-8 h-8 rounded-full bg-surface-secondary border border-border text-text-primary flex items-center justify-center font-label text-label-md">
+                            <span data-design-text-token="label-md">AR</span>
+                        </div>
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Alex
+                            Rivera</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Body -->
+            <main class="flex-1 px-gutter-xl py-gutter-xl max-w-[1160px] w-full mx-auto flex flex-col gap-gutter-xl">
+
+                <section class="flex flex-wrap items-end justify-between gap-gutter-lg">
+                    <div class="flex flex-col gap-gutter-xs">
+                        <h2 data-design-text-token="headline-lg"
+                            class="font-headline text-headline-lg text-text-primary tracking-tight">
+                            Runner Profile &amp; Preferences
+                        </h2>
+                        <p data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary">
+                            Configure measurement units, physiological benchmarks, and default race strategy settings.
+                        </p>
+                    </div>
+                    <button type="button"
+                        class="px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+                        <span data-design-text-token="label-lg">Save changes</span>
+                    </button>
+                </section>
+
+                <!-- Profile & Physiology Grid -->
+                <section class="grid grid-cols-12 gap-gutter-lg items-stretch">
+                    <!-- Runner Profile -->
+                    <article
+                        class="col-span-6 bg-surface border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+                        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary">Runner
+                            Profile</h3>
+
+                        <div class="flex flex-col gap-gutter-xs">
+                            <label for="runner-name" data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Display Name</label>
+                            <input id="runner-name" type="text" value="Alex Rivera"
+                                class="w-full px-gutter-md py-gutter-xs rounded-md bg-surface-secondary border border-border text-text-primary font-body text-body-md">
+                        </div>
+
+                        <div class="flex flex-col gap-gutter-xs">
+                            <label for="runner-level" data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Running Experience</label>
+                            <select id="runner-level"
+                                class="w-full px-gutter-md py-gutter-xs rounded-md bg-surface-secondary border border-border text-text-primary font-body text-body-md">
+                                <option>Beginner</option>
+                                <option>Recreational</option>
+                                <option selected>Intermediate</option>
+                                <option>Performance-oriented</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-col gap-gutter-xs">
+                            <label for="primary-goal" data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Active Race Goal</label>
+                            <input id="primary-goal" type="text" value="Half Marathon (21.1 KM) · 01:58:00"
+                                class="w-full px-gutter-md py-gutter-xs rounded-md bg-surface-secondary border border-border text-text-primary font-body text-body-md tabular-nums">
+                        </div>
+                    </article>
+
+                    <!-- Heart Rate & Units -->
+                    <article
+                        class="col-span-6 bg-surface border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+                        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary">Units
+                            &amp; Physiology</h3>
+
+                        <div class="flex flex-col gap-gutter-xs">
+                            <span data-design-text-token="caption"
+                                class="font-caption text-caption text-text-secondary">Distance &amp; Pace Unit</span>
+                            <div
+                                class="grid grid-cols-2 gap-gutter-xs p-gutter-xs bg-surface-secondary border border-border rounded-md">
+                                <button type="button"
+                                    class="py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md">Kilometers
+                                    (min/km)</button>
+                                <button type="button"
+                                    class="py-gutter-xs rounded-sm text-text-secondary font-label text-label-md">Miles
+                                    (min/mi)</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-gutter-md tabular-nums">
+                            <div class="flex flex-col gap-gutter-xs">
+                                <label for="settings-max-hr" data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Max Heart Rate (bpm)</label>
+                                <input id="settings-max-hr" type="text" value="188"
+                                    class="w-full px-gutter-md py-gutter-xs rounded-md bg-surface-secondary border border-border text-text-primary font-body text-body-md">
+                            </div>
+                            <div class="flex flex-col gap-gutter-xs">
+                                <label for="settings-rest-hr" data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Resting Heart Rate
+                                    (bpm)</label>
+                                <input id="settings-rest-hr" type="text" value="52"
+                                    class="w-full px-gutter-md py-gutter-xs rounded-md bg-surface-secondary border border-border text-text-primary font-body text-body-md">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-gutter-sm border-t border-border">
+                            <div>
+                                <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">
+                                    Coach Pacing Insights</p>
+                                <p data-design-text-token="caption"
+                                    class="font-caption text-caption text-text-secondary">Show recovery and pacing tips
+                                    on Dashboard</p>
+                            </div>
+                            <span
+                                class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Enabled</span>
+                        </div>
+                    </article>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
